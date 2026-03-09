@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ascend</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="app-logo">ASC<span>END</span></div>
+    <div style="display:flex; align-items:center;">
+      <div class="header-time" id="header-time">00:00:00</div>
+      <button id="btn-logout" class="btn-modal-sec"
+        style="margin-left: 10px; padding: 4px 12px; font-size: 0.6rem;">LOGOUT</button>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="nav-tabs" id="nav-tabs">
+    <button class="nav-tab active" data-target="tab-dashboard">Dashboard</button>
+    <button class="nav-tab" data-target="tab-skills">Skill Trees</button>
+    <button class="nav-tab" data-target="tab-dopamine">Dopamine Bank</button>
+    <button class="nav-tab" data-target="tab-activity">Activity Log</button>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="app-content">
+
+    <!-- TAB: Dashboard (Character + Quests) -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="dashboard-grid">
+        <aside class="panel character-panel" id="character-panel">
+          <!-- Rendered by ui.js -->
+        </aside>
+
+        <div class="main-column">
+          <div class="panel login-panel" id="login-panel" style="margin-bottom: 20px;">
+            <!-- Rendered by ui.js -->
+          </div>
+          <div class="panel quest-panel" id="quest-panel">
+            <!-- Rendered by ui.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Skill Trees -->
+    <section id="tab-skills" class="tab-content">
+      <div class="panel skill-panel" id="skill-panel">
+        <!-- Rendered by ui.js -->
+      </div>
+    </section>
+
+    <!-- TAB: Dopamine Bank -->
+    <section id="tab-dopamine" class="tab-content">
+      <div class="panel dopamine-panel" id="dopamine-panel" style="max-width: 600px; margin: 0 auto;">
+        <!-- Rendered by ui.js -->
+      </div>
+    </section>
+
+    <!-- TAB: Activity Log -->
+    <section id="tab-activity" class="tab-content">
+      <div class="panel log-panel" id="log-panel" style="max-width: 800px; margin: 0 auto;">
+        <!-- Rendered by ui.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals & Overlays -->
+
+  <!-- Setup Modal (First time) -->
+  <div class="modal-overlay" id="setup-modal">
+    <div class="modal-box">
+      <div class="modal-icon">⚔️</div>
+      <h2 class="modal-title">INITIATE CHARACTER</h2>
+      <div class="setup-desc">Welcome to Ascend. Your actions in the real world will determine your stats here.
+        Complete daily tasks to level up, unlock skills, and earn Dopamine Points.</div>
+      <form id="setup-form">
+        <div class="setup-input-group">
+          <label for="player-name-input">Character Name</label>
+          <input type="text" id="player-name-input" class="setup-input" placeholder="Enter your name..." required
+            autocomplete="off" maxlength="15">
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn-modal">START ADVENTURE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Reward Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box login-modal-body">
+      <div class="modal-icon">📅</div>
+      <h2 class="modal-title">DAILY LOGIN REWARD</h2>
+      <div class="login-modal-day">Day 1</div>
+      <div class="login-modal-streak">🔥 1-Day Streak</div>
+      <div class="login-modal-rewards">+10 XP &nbsp;|&nbsp; +5 DP</div>
+      <div class="modal-buttons">
+        <button type="button" class="btn-modal" id="btn-claim-login">CLAIM REWARD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Random Quest Modal -->
+  <div class="modal-overlay" id="random-quest-modal">
+    <div class="modal-box rq-body">
+      <div class="modal-icon">⚡</div>
+      <h2 class="modal-title">RANDOM QUEST DETECTED</h2>
+      <div class="rq-name">Do 20 pushups</div>
+      <div class="rq-rewards">+30 XP | +18 DP</div>
+      <div class="modal-buttons">
+        <button type="button" class="btn-modal" id="btn-accept-random">Accept & Complete</button>
+        <button type="button" class="btn-modal-sec" id="btn-decline-random">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Up Overlay -->
+  <div id="levelup-overlay">
+    <div class="levelup-box">
+      <div class="levelup-stars">✨ ✨ ✨</div>
+      <div class="levelup-badge">LEVEL UP</div>
+      <div class="levelup-level">LEVEL 2</div>
+      <div class="levelup-title">Explorer</div>
+    </div>
+  </div>
+
+  <!-- Skill Unlock Toast -->
+  <div id="skill-toast">🌳 Skill Unlocked: Stamina I</div>
+
+  <!-- Reward Chest Modal -->
+  <div class="modal-overlay" id="chest-modal">
+    <div class="modal-box chest-body">
+      <div class="chest-icon shake-animation">🎁</div>
+      <h2 class="modal-title chest-title">CHEST FOUND!</h2>
+      <div class="chest-desc">You discovered a reward chest upon completing your quest!</div>
+      <div class="chest-reward-reveal" style="display:none;"></div>
+      <div class="modal-buttons" id="chest-btn-group">
+        <button type="button" class="btn-modal btn-open-chest">OPEN CHEST</button>
+        <button type="button" class="btn-modal-sec"
+          onclick="document.getElementById('chest-modal').classList.remove('active')">Save for later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legendary Drop Overlay -->
+  <div id="legendary-overlay">
+    <div class="legendary-box">
+      <div class="legendary-icon">🔥</div>
+      <div class="legendary-badge">LEGENDARY DROP</div>
+      <div class="legendary-title">THE UNSTOPPABLE</div>
+      <div class="legendary-xp">+500 XP</div>
+    </div>
+  </div>
+
+  <!-- Auth Overlay (Login/Register) -->
+  <div class="auth-overlay" id="auth-overlay">
+    <div class="auth-box">
+      <div class="app-logo" style="text-align:center; font-size: 2rem; margin-bottom: 24px;">ASC<span>END</span>
+      </div>
+
+      <div id="auth-error" style="color: var(--red); text-align: center; margin-bottom: 15px; font-size: 0.8rem;"></div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="auth-form">
+        <div class="setup-input-group">
+          <label>Username</label>
+          <input type="text" id="login-user" class="setup-input" required autocomplete="username">
+        </div>
+        <div class="setup-input-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" class="setup-input" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-modal" style="width:100%; margin-top:10px;">ENTER GAME</button>
+        <div style="text-align:center; margin-top:15px; font-size: 0.8rem;">
+          New here? <a href="#" id="btn-switch-register" style="color:var(--cyan);">Create Character</a>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" class="auth-form" style="display:none;">
+        <div class="setup-input-group">
+          <label>Choose Username</label>
+          <input type="text" id="reg-user" class="setup-input" required autocomplete="username">
+        </div>
+        <div class="setup-input-group">
+          <label>Create Password</label>
+          <input type="password" id="reg-pass" class="setup-input" required autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn-modal" style="width:100%; margin-top:10px;">REGISTER</button>
+        <div style="text-align:center; margin-top:15px; font-size: 0.8rem;">
+          Already registered? <a href="#" id="btn-switch-login" style="color:var(--cyan);">Login</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script type="module" src="js/main.js"></script>
+
+  <!-- Simple UI Scripts (Tabs & Clock) -->
+  <script>
+    // Tab switching
+    document.getElementById('nav-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.nav-tab');
+      if (!btn) return;
+
+      // Update buttons
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Update content
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+
+    // Header Clock
+    const timeEl = document.getElementById('header-time');
+    setInterval(() => {
+      timeEl.textContent = new Date().toLocaleTimeString('en-US', {
+        hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    }, 1000);
+  </script>
+
+</body>
+
+</html>
